@@ -1,8 +1,22 @@
-# Welcome to your Expo app 👋
+# Trophe Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Meal logging and nutrition guidance for daily routines. Log meals, track macros, and get contra-balance suggestions when sodium or sugar spikes.
 
-## Get started
+## Features
+
+- Meal logging with USDA search and custom foods
+- Macro and nutrient summaries per meal
+- Contra-balance tips when sodium or sugar exceeds a meal limit
+- Profile and goal settings (calories, sodium, sugar)
+- Expo Router navigation
+
+## Tech Stack
+
+- Expo + React Native
+- Expo Router
+- Supabase (auth + data)
+
+## Getting Started
 
 1. Install dependencies
 
@@ -10,41 +24,45 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Create a `.env` file at the project root
+
+   ```env
+   EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+
+3. Start the app
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Useful Scripts
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- `npm run start` - Start Expo
+- `npm run android` - Start on Android
+- `npm run ios` - Start on iOS
+- `npm run web` - Start on web
+- `npm run lint` - Lint the project
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project Structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/              # Screens and routes
+components/       # Reusable UI components
+constants/        # Theme and shared constants
+hooks/            # Custom hooks
+lib/              # Supabase client and helpers
+supabase/         # Functions and migrations
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Environment Notes
 
-## Learn more
+- Expo only reads `.env` from the project root.
+- `EXPO_PUBLIC_*` variables are exposed to the client. Do not store server secrets.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Contributing
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. Create a feature branch
+2. Commit with clear messages
+3. Open a PR with a short summary and screenshots if UI changed
